@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Памятка ФСБ — Black Russia</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#263752;--text:#edf3fb;--muted:#9aabc2;--blue:#4b91e8;--orange:#f0a44b;--red:#e46d6d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{padding:16px;padding-top:74px}.launcher{position:fixed;z-index:20;top:12px;left:12px;width:48px;height:48px;border:1px solid #477bb8;border-radius:15px;background:#142b48;color:white;font-size:23px;box-shadow:0 6px 22px #0008;cursor:pointer}
+.app{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{font-size:12px;letter-spacing:1.5px;color:#8fb9e8;font-weight:800}.title{font-size:23px;font-weight:850;margin:4px 0}.sub{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 30px #0003}
+.hidden{display:none!important}.drawer{position:fixed;inset:0;z-index:15;background:#0009;display:flex;align-items:stretch}.sheet{width:min(88vw,390px);background:#0e1929;border-right:1px solid var(--line);padding:22px 16px;box-shadow:12px 0 40px #0008;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.close{background:transparent;border:0;color:white;font-size:25px}.navbtn{width:100%;text-align:left;background:#14243a;border:1px solid #273b57;color:var(--text);padding:15px;border-radius:14px;margin:6px 0;font-size:15px;font-weight:700}.navbtn.active{border-color:var(--blue);background:#19375b}.navbtn small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.search{width:100%;background:#0b1524;border:1px solid var(--line);border-radius:13px;padding:13px 14px;color:white;font-size:15px;outline:none;margin:14px 0}.search:focus{border-color:var(--blue)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:1px solid var(--line);background:#1a2b43;color:white;padding:10px 13px;border-radius:12px;font-weight:700;font-size:13px}.btn.primary{background:#2465aa;border-color:#397fc9}.btn.danger{background:#48252b;border-color:#773b45}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.section-head h2{margin:0;font-size:20px}.count{color:var(--muted);font-size:12px;margin-top:5px}
+.cards{display:grid;gap:10px;margin-top:14px}.article{border:1px solid var(--line);background:#101c2d;border-radius:15px;padding:14px}.article-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.num{color:#8dbdf0;font-weight:850}.tag{font-size:11px;color:#b9c9dc;background:#1b2c43;border-radius:20px;padding:5px 8px}.article h3{font-size:15px;margin:8px 0 5px}.article p{font-size:13px;line-height:1.5;color:#c4d0df;margin:0;white-space:pre-wrap}.article-actions{display:flex;gap:7px;margin-top:10px}
+.empty{border:1px dashed #354a66;border-radius:15px;padding:24px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
+.modal{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modalbox{width:min(100%,620px);max-height:90vh;overflow:auto;background:#111e30;border:1px solid var(--line);border-radius:22px;padding:18px}.modalbox h3{margin:0 0 12px}.field{display:block;width:100%;margin:8px 0 12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0a1422;color:white;font:inherit}.field.area{min-height:125px;resize:vertical}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#203c5c;border:1px solid #477bb8;color:white;padding:10px 15px;border-radius:20px;z-index:50;font-size:13px}
+@media(min-width:650px){body{padding-top:84px}.modal{align-items:center}.modalbox{border-radius:20px}}
+</style>
+</head>
+<body>
+<button class="launcher" id="launcher" aria-label="Открыть памятку" title="Открыть памятку">☰</button>
+
+<div class="drawer hidden" id="drawer">
+ <aside class="sheet">
+  <div class="sheet-head"><div><div class="brand">BLACK RUSSIA</div><strong>Разделы памятки</strong></div><button class="close" id="closeDrawer">×</button></div>
+  <button class="navbtn active" data-section="uk">УК РФ<small>Уголовные статьи</small></button>
+  <button class="navbtn" data-section="koap">КоАП<small>Административные нарушения</small></button>
+  <button class="navbtn" data-section="federal">Федеральные постановления<small>Постановления и правила</small></button>
+  <button class="navbtn" data-section="process">Процессуальный кодекс<small>Задержание и процедуры</small></button>
+ </aside>
+</div>
+
+<main class="app">
+ <div class="top"><div><div class="brand">BLACK RUSSIA • ФСБ</div><div class="title">Электронная памятка</div><div class="sub">Игровая справочная база сотрудника</div></div><span class="tag">Мобильная версия</span></div>
+ <section class="panel">
+  <div class="section-head"><div><h2 id="sectionTitle">УК РФ</h2><div class="count" id="count">0 статей</div></div></div>
+  <input class="search" id="search" placeholder="Поиск по номеру, названию или тексту…" autocomplete="off">
+  <div class="actions"><button class="btn primary" id="addBtn">＋ Добавить статью</button><button class="btn" id="exportBtn">Экспорт JSON</button><button class="btn" id="importBtn">Импорт JSON</button><input type="file" id="fileInput" accept=".json,application/json" class="hidden"></div>
+  <div class="cards" id="cards"></div>
+  <div class="note">Материалы предназначены для RolePlay в Black Russia. Сверяйте статьи, сроки и процедуры с актуальной законкой вашего сервера. Данные, которые вы добавляете, сохраняются в памяти браузера на этом устройстве.</div>
+ </section>
+</main>
+
+<div class="modal hidden" id="modal">
+ <div class="modalbox">
+  <h3 id="modalTitle">Добавить статью</h3>
+  <label>Номер статьи / пункт<input class="field" id="numInput" placeholder="Например: Статья 1.1"></label>
+  <label>Название<input class="field" id="nameInput" placeholder="Название нарушения или положения"></label>
+  <label>Текст статьи, основания, наказание<textarea class="field area" id="bodyInput" placeholder="Вставьте полный текст статьи…"></textarea></label>
+  <div class="modal-actions"><button class="btn" id="cancelBtn">Отмена</button><button class="btn primary" id="saveBtn">Сохранить</button></div>
+ </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const sections={
+ uk:{title:'УК РФ',items:[]},
+ koap:{title:'КоАП',items:[]},
+ federal:{title:'Федеральные постановления',items:[]},
+ process:{title:'Процессуальный кодекс',items:[]}
+};
+let current='uk',editing=null;
+const $=id=>document.getElementById(id);
+function load(){try{const d=JSON.parse(localStorage.getItem('br_fsb_memo_v1')||'null');if(d&&typeof d==='object')for(const k of Object.keys(sections))if(Array.isArray(d[k]))sections[k].items=d[k]}catch(e){}}
+function persist(){localStorage.setItem('br_fsb_memo_v1',JSON.stringify(sections))}
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),1900)}
+function openDrawer(){$('drawer').classList.remove('hidden')}
+function closeDrawer(){$('drawer').classList.add('hidden')}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const sec=sections[current],q=$('search').value.trim().toLowerCase();
+ $('sectionTitle').textContent=sec.title;
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.section===current));
+ const items=sec.items.map((x,i)=>({...x,_i:i})).filter(x=>!q||[x.num,x.name,x.body].join(' ').toLowerCase().includes(q));
+ $('count').textContent=`Всего: ${sec.items.length} • Найдено: ${items.length}`;
+ const cards=$('cards');cards.innerHTML='';
+ if(!items.length){cards.innerHTML=`<div class="empty">${q?'Ничего не найдено.':'В этом разделе пока нет статей.'}<br>Нажмите «Добавить статью», чтобы внести текст законки.</div>`;return}
+ for(const x of items){
+  const el=document.createElement('article');el.className='article';
+  el.innerHTML=`<div class="article-top"><span class="num">${escapeHtml(x.num||'Без номера')}</span><span class="tag">${escapeHtml(sec.title)}</span></div><h3>${escapeHtml(x.name||'Без названия')}</h3><p>${escapeHtml(x.body||'Текст не добавлен.')}</p><div class="article-actions"><button class="btn" data-edit="${x._i}">Изменить</button><button class="btn danger" data-delete="${x._i}">Удалить</button></div>`;
+  cards.appendChild(el);
+ }
+}
+function showModal(index=null){
+ editing=index;$('modalTitle').textContent=index===null?'Добавить статью':'Изменить статью';
+ const x=index===null?{num:'',name:'',body:''}:sections[current].items[index];
+ $('numInput').value=x.num||'';$('nameInput').value=x.name||'';$('bodyInput').value=x.body||'';
+ $('modal').classList.remove('hidden');$('numInput').focus();
+}
+function hideModal(){$('modal').classList.add('hidden')}
+$('launcher').addEventListener('click',openDrawer);
+$('closeDrawer').addEventListener('click',closeDrawer);
+$('drawer').addEventListener('click',e=>{if(e.target===$('drawer'))closeDrawer()});
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.section;$('search').value='';closeDrawer();render()}));
+$('search').addEventListener('input',render);
+$('addBtn').addEventListener('click',()=>showModal());
+$('cancelBtn').addEventListener('click',hideModal);
+$('saveBtn').addEventListener('click',()=>{
+ const num=$('numInput').value.trim(),name=$('nameInput').value.trim(),body=$('bodyInput').value.trim();
+ if(!num&&!name&&!body){toast('Заполните хотя бы одно поле');return}
+ const item={num,name,body};
+ if(editing===null)sections[current].items.push(item);else sections[current].items[editing]=item;
+ persist();hideModal();render();toast('Статья сохранена');
+});
+$('cards').addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+ if(edit)showModal(Number(edit.dataset.edit));
+ if(del){const i=Number(del.dataset.delete);if(confirm('Удалить эту запись?')){sections[current].items.splice(i,1);persist();render();toast('Запись удалена')}}
+});
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(sections,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='black-russia-fsb-pamyatka.json';a.click();URL.revokeObjectURL(url);toast('Файл экспорта подготовлен');
+});
+$('importBtn').addEventListener('click',()=>$('fileInput').click());
+$('fileInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());for(const k of Object.keys(sections))if(Array.isArray(d[k]?.items))sections[k].items=d[k].items;persist();render();toast('Данные импортированы')}
+ catch(err){alert('Не удалось прочитать JSON-файл')}
+ e.target.value='';
+});
+load();render();
+</script>
+</body>
+</html>
